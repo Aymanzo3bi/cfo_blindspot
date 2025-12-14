@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CFO Decision Profile</title>
+</head>
+<body>
+
+<h1>{{ profile.profile }}</h1>
+
+<p>{{ profile.private_text }}</p>
+
+<hr>
+
+<h3>Why this profile fits your decision behavior</h3>
+<p style="white-space: pre-line;">{{ explanation }}</p>
+
+<hr>
+
+<h3>Board-Safe Language (AI Generated)</h3>
+<p>{{ profile.board_safe_text }}</p>
+
+<hr>
+
+<form method="post" action="/download-pdf/">
+    {% csrf_token %}
+    <button type="submit">Download Executive PDF</button>
+</form>
+
+<br>
+<a href="/">Run another diagnostic</a>
+
+</body>
+</html>

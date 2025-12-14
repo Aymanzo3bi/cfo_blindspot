@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Map Your Data</title>
+</head>
+<body>
+
+<h1>Map Your Data</h1>
+<p>
+Please confirm which columns in your file correspond to the following concepts.
+This takes less than 2 minutes.
+</p>
+
+<form method="post">
+    {% csrf_token %}
+
+    <label><strong>Revenue</strong></label><br>
+    <select name="revenue" required>
+        {% for col in columns %}
+        <option value="{{ col }}">{{ col }}</option>
+        {% endfor %}
+    </select>
+    <br><br>
+
+    <label><strong>Cash on hand</strong></label><br>
+    <select name="cash" required>
+        {% for col in columns %}
+        <option value="{{ col }}">{{ col }}</option>
+        {% endfor %}
+    </select>
+    <br><br>
+
+    <label><strong>Decision delay (days)</strong></label><br>
+    <select name="delay" required>
+        {% for col in columns %}
+        <option value="{{ col }}">{{ col }}</option>
+        {% endfor %}
+    </select>
+    <br><br>
+
+    <button type="submit">Continue</button>
+</form>
+
+</body>
+</html>

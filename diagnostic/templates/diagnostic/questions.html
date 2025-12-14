@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Refine Your Decision Profile</title>
+</head>
+<body>
+
+<h1>Refine Your Decision Profile</h1>
+<p>
+These questions help calibrate your decision profile.
+No answers are shared or stored beyond this session.
+</p>
+
+<form method="post">
+    {% csrf_token %}
+
+    <p><strong>1. When a decision has asymmetric downside risk, you typically:</strong></p>
+    <select name="risk_response" required>
+        <option value="delay">Delay until more data is available</option>
+        <option value="controls">Proceed with strict controls</option>
+        <option value="escalate">Escalate for shared accountability</option>
+        <option value="upside">Proceed if upside justifies risk</option>
+    </select>
+
+    <p><strong>2. If a financially sound decision is delayed, what concerns you most?</strong></p>
+    <select name="delay_concern" required>
+        <option value="control">Control & compliance</option>
+        <option value="reputation">Reputation & visibility</option>
+        <option value="cash">Cash exposure</option>
+        <option value="opportunity">Opportunity cost</option>
+    </select>
+
+    <p><strong>3. You primarily see your role as CFO as:</strong></p>
+    <select name="cfo_role" required>
+        <option value="protect">Protecting the organization</option>
+        <option value="enable">Enabling growth</option>
+        <option value="discipline">Ensuring discipline</option>
+        <option value="balance">Balancing stakeholders</option>
+    </select>
+
+    <p><strong>4. In high-impact decisions, you usually:</strong></p>
+    <select name="team_trust" required>
+        <option value="self">Rely on your own judgment</option>
+        <option value="validate">Require multiple validations</option>
+        <option value="delegate">Delegate but retain control</option>
+        <option value="empower">Empower teams</option>
+    </select>
+
+    <p><strong>5. Looking back, which scenario worries you more?</strong></p>
+    <select name="career_regret" required>
+        <option value="missed">Missed opportunity</option>
+        <option value="loss">Decision causing loss</option>
+        <option value="board">Board challenge</option>
+        <option value="slow">Slow decision limiting growth</option>
+    </select>
+
+    <br><br>
+    <button type="submit">Generate My Profile</button>
+</form>
+
+</body>
+</html>
